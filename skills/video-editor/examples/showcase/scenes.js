@@ -1,5 +1,5 @@
 // Showcase: 32 seconds that walk through the kit's devices and app screens.
-// Built by build.sh. Each block shows how to time a screen with (t, a) and move the camera.
+// Built by build.py. Each block shows how to time a screen with (t, a) and move the camera.
 const pill=(t,at,txt,top=222,bg='#000',col='#fff')=>C(top,`<div class="pill" style="background:${bg};color:${col};font-size:38px;padding:16px 28px;${pop(t,at,0.3,14)}">${txt}</div>`);
 const SCENES=[
   // 0–4 s: update notifications pile up on a lock screen

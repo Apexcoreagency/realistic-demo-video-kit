@@ -25,7 +25,7 @@ Licence (pexels.com/license): free to use, including in ads, no credit required,
 
 **Without an API key** (new keys may be paused):
 1. **Search** the web restricted to pexels.com, with queries like `pexels video man typing laptop night`. Collect the numeric IDs from result URLs (`pexels.com/video/…-1234567/`). The Pexels site blocks automated page fetches; don't try to get around that.
-2. **Download** with `scripts/pexels_get.sh <id> <out_dir>`. It tries the CDN file names `https://videos.pexels.com/video-files/{id}/{id}-{quality}_{fps}fps.mp4` with a 1-byte range request and downloads the first that exists, preferring 1080×1920 portrait. Some IDs use other names and print `NONE`: pick another clip.
+2. **Download** with `python scripts/pexels_get.py <id> <out_dir>`. It tries the CDN file names `https://videos.pexels.com/video-files/{id}/{id}-{quality}_{fps}fps.mp4` with a 1-byte range request and downloads the first that exists, preferring 1080×1920 portrait. Some IDs use other names and print `NONE`: pick another clip.
 3. **Look before you use**: `scripts/pexels_sheet.py <clips_dir> <out_dir>` makes contact sheets (3 frames per clip with ID, size, length). Check the 9:16 crop actually contains the subject.
 4. **Over-download**: 2–3 candidates per beat.
 
@@ -44,7 +44,7 @@ Clips run 1–3 s; use 2–4 quick clips in a row for lists. Text over a bright 
 
 Everything is HTML, rendered frame by frame into transparent PNGs and composited over `base.mp4`.
 
-**Files**: `templates/overlay_template.html` (brand colours, caption box, animation helpers, render loop), `templates/screens.js` (devices and screens), your `scenes.js` (what appears when; start from `templates/scenes_starter.js`), `captions.json` (`[{"s": start, "e": end, "t": "text"}]`). Put `fonts/` (`scripts/get_fonts.sh`) and `demo/` (images the screens use) next to the HTML.
+**Files**: `templates/overlay_template.html` (brand colours, caption box, animation helpers, render loop), `templates/screens.js` (devices and screens), your `scenes.js` (what appears when; start from `templates/scenes_starter.js`), `captions.json` (`[{"s": start, "e": end, "t": "text"}]`). Put `fonts/` (`python scripts/get_fonts.py <dir>`) and `demo/` (images the screens use) next to the HTML.
 
 **Brand**: change `--accent`, `--highlight`, `--bg`, `--bg-deep`, `--caption-bg` and `--caption-text` at the top of the template.
 
