@@ -14,15 +14,17 @@ It works with **Gemini CLI** and **Claude Code** (any agent that reads `SKILL.md
 
 ---
 
-## Set it up (Gemini CLI, about 20 minutes)
+## Set it up (Gemini CLI, about 30–45 minutes)
 
-You need a laptop or desktop (Windows, Mac or Linux). The skill runs real video tools on your computer.
+You need a laptop or desktop (Windows, Mac or Linux). The skill runs real video tools on your computer, so it doesn't run on a phone.
+
+**On Windows? Follow the step-by-step guide: [docs/SETUP-WINDOWS.md](docs/SETUP-WINDOWS.md).** The short version for Mac and Linux is below.
 
 ### 1. Install the tools
 - **Node.js 20 or newer**: from nodejs.org
 - **Gemini CLI**: `npm install -g @google/gemini-cli`
-- **ffmpeg**: from ffmpeg.org (Mac: `brew install ffmpeg`, Windows: `winget install ffmpeg`)
-- **Python 3** with two packages: `pip install pillow numpy`
+- **ffmpeg**: from ffmpeg.org (Mac: `brew install ffmpeg`)
+- **Python 3** with three packages: `python3 -m pip install pillow numpy faster-whisper`
 - **Playwright** (renders the app screens): `npm install -g playwright` then `npx playwright install chromium`
 - **Git**: from git-scm.com
 - **Emoji font** (Linux only): `sudo apt install fonts-noto-color-emoji`
@@ -32,13 +34,10 @@ Run `gemini` once and sign in with your Google account. If you prefer an API key
 ### 2. Fork this repo
 Click **Fork** at the top of this page. You now have your own copy at `github.com/<your-username>/realistic-demo-video-kit`.
 
-### 3. Download your fork and connect the skill
+### 3. Download your fork
 ```bash
 git clone https://github.com/<your-username>/realistic-demo-video-kit.git
-gemini skills link realistic-demo-video-kit/skills/video-editor --consent
-gemini skills list
 ```
-`gemini skills list` should show **video-editor [Enabled]**. `link` uses your downloaded copy directly, so updates and your brand file stay in one place.
 
 ### 4. Add your brand
 Open `realistic-demo-video-kit/skills/video-editor/brand/brand.md` and fill it in. The quick way: paste the whole file into the AI chat that already knows your business (for example Google AI Studio) and say *"Fill this in for my business. Keep the same headings."* Paste the answer back into the file.
@@ -51,7 +50,14 @@ git commit -m "Add my brand"
 git push
 ```
 
-### 5. Edit a video
+### 5. Install the skill into Gemini
+```bash
+gemini skills install realistic-demo-video-kit/skills/video-editor --consent
+gemini skills list
+```
+`gemini skills list` should show **video-editor [Enabled]**. Run the install command again whenever you change your brand file or get an update.
+
+### 6. Edit a video
 Put your raw clips in a folder, open a terminal there, run `gemini` (say yes when it asks to trust the folder) and ask, for example:
 
 > Use the video-editor skill to edit `clip1.mp4` and `clip2.mp4` into a 60-second TikTok. Show each point with realistic demos.
@@ -60,7 +66,7 @@ It plans the edit, finds Pexels footage, builds the screens, renders, and gives 
 
 Want to see what it can do first? Run:
 ```bash
-bash realistic-demo-video-kit/skills/video-editor/examples/showcase/build.sh
+python3 realistic-demo-video-kit/skills/video-editor/examples/showcase/build.py
 ```
 It downloads two free Pexels clips and renders a 32-second showcase to `skills/video-editor/examples/showcase/build/showcase.mp4`.
 
@@ -74,8 +80,9 @@ The skill keeps improving in the original repo. To get the improvements:
    ```bash
    cd realistic-demo-video-kit
    git pull
+   gemini skills install skills/video-editor --consent
    ```
-That's it: `link` means Gemini CLI uses the new version straight away. Your `brand.md` is yours: the original repo never changes it after the first version, so syncing never overwrites your brand.
+Your `brand.md` is yours: the original repo never changes it after the first version, so syncing never overwrites your brand.
 
 ---
 
@@ -96,7 +103,7 @@ Then ask Claude to edit your video with the video-editor skill. Updates work the
 | `SKILL.md` | The editing method: modes, house style, realistic demos, cutting, captions, motion, sound, QC, cover and description |
 | `brand/brand.md` | Your brand settings (you fill this in) |
 | `references/realistic-demos.md` | Pexels search and download, B-roll, device mockups, camera moves, screen catalogue, sound, QC |
-| `scripts/` | Tested tools: Pexels download (no API key), contact sheets, B-roll base, frame renderer, sound effects, mix and master, fonts |
+| `scripts/` | Tested tools (Python and Node, run on Windows, Mac and Linux): Pexels download (no API key), contact sheets, B-roll base, frame renderer, sound effects, mix and master, fonts |
 | `templates/` | Overlay page (brand colours at the top), device and app-screen library, starter scenes |
 | `examples/showcase/` | The 32-second demo: scenes, captions and one-command build |
 

@@ -1,3 +1,5 @@
 skills/video-editor/examples/showcase/build/
 _render.html
 __pycache__/
+node_modules/
+*.part

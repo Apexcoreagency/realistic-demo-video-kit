@@ -4,8 +4,18 @@
 // Identical frames are copied instead of re-rendered; every <img> is decoded before each screenshot (no flicker).
 // Split long videos into chunks and run them one after another (parallel launches can race and exit early).
 let chromium;
-try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require("/opt/node-tools/node_modules/playwright")); }
-const fs = require("fs"), path = require("path");
+const fs = require("fs"), path = require("path"), { pathToFileURL } = require("url");
+// Find Playwright: next to the job, installed for the whole computer (npm install -g playwright), or a known tools folder.
+const tries = ["playwright"];
+try { tries.push(path.join(require("child_process").execSync("npm root -g", { encoding: "utf8" }).trim(), "playwright")); } catch {}
+tries.push("/opt/node-tools/node_modules/playwright");
+for (const m of tries) {
+  try { ({ chromium } = require(m)); break; } catch {}
+}
+if (!chromium) {
+  console.error("Playwright not found. Run: npm install -g playwright   then: npx playwright install chromium");
+  process.exit(1);
+}
 const [, , htmlFile, startF, endF, outDir, capsFile] = process.argv;
 (async () => {
   let html = fs.readFileSync(htmlFile, "utf8");
@@ -14,7 +24,7 @@ const [, , htmlFile, startF, endF, outDir, capsFile] = process.argv;
   fs.writeFileSync(tmp, html);
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.goto("file://" + tmp);
+  await p.goto(pathToFileURL(tmp).href);
   await p.evaluate(() => document.fonts.ready);
   fs.mkdirSync(outDir, { recursive: true });
   let last = null, lastFile = null;

@@ -61,6 +61,12 @@ Every list gets one visual per item, timed to the word. The creator's face stays
 
 Full method, Pexels download without an API key, tested scripts and the screen library: `references/realistic-demos.md`, `scripts/`, `templates/`, `examples/showcase/`.
 
+## 3b. Running the tools (Windows, Mac, Linux)
+- Every script is Python or Node, so it runs the same on all three. Run Python scripts as `python scripts/<name>.py` (Mac and Linux may need `python3`); never assume bash is available.
+- Playwright is installed for the whole computer (`npm install -g playwright`, then `npx playwright install chromium`); `render_frames.cjs` finds it there. If it says Playwright is missing, tell the creator to run those two commands.
+- Keep each job in its own work folder next to the creator's clips, not inside the skill folder.
+- Quote file paths that contain spaces. On Windows, use the paths as Windows gives them (for example `C:\Users\Name\Videos\clip1.mp4`).
+
 ## 4. Footage editing rules
 1. Probe every input (`ffprobe`): resolution, fps, rotation, audio, duration.
 2. Transcribe with word timestamps (for example faster-whisper). This drives cuts and captions.
